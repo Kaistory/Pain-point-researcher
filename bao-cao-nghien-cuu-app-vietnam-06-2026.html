@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo cáo nghiên cứu: Top 3 App nên làm cho thị trường Việt Nam — 06/2026</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181b24;
+    --surface2: #1f2330;
+    --border: #2a2f3e;
+    --text: #e8eaf0;
+    --muted: #9aa1b5;
+    --accent: #f5b942;
+    --gold: #f5b942;
+    --silver: #b8c2d8;
+    --bronze: #d08a5b;
+    --green: #4ade80;
+    --red: #f87171;
+    --blue: #60a5fa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .container { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  header {
+    text-align: center;
+    padding: 48px 24px 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  header h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, #f5b942, #f87171, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+  }
+  header .subtitle { color: var(--muted); font-size: 1.05rem; }
+  header .meta {
+    margin-top: 16px;
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+  h3 { font-size: 1.15rem; margin: 24px 0 12px; color: var(--accent); }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+  .stat .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 28px 0;
+  }
+  .card.rank1 { border-left: 5px solid var(--gold); }
+  .card.rank2 { border-left: 5px solid var(--silver); }
+  .card.rank3 { border-left: 5px solid var(--bronze); }
+  .card h2 { border: none; margin: 0 0 8px; padding: 0; }
+  .card .why {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  .card .why strong { color: var(--green); }
+
+  ul.pains { list-style: none; margin: 12px 0; }
+  ul.pains li {
+    padding: 10px 14px 10px 38px;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.95rem;
+  }
+  ul.pains li:last-child { border-bottom: none; }
+  ul.pains li::before {
+    content: "⚠";
+    position: absolute; left: 10px; top: 10px;
+    color: var(--red);
+  }
+  ul.pains li .level {
+    display: inline-block;
+    font-size: 0.72rem;
+    border-radius: 999px;
+    padding: 1px 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .lv-high { background: rgba(248,113,113,.15); color: var(--red); border: 1px solid rgba(248,113,113,.4); }
+  .lv-mid  { background: rgba(245,185,66,.12); color: var(--accent); border: 1px solid rgba(245,185,66,.4); }
+
+  .opportunity {
+    background: rgba(74,222,128,.07);
+    border: 1px solid rgba(74,222,128,.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+  .opportunity strong { color: var(--green); }
+
+  blockquote {
+    border-left: 3px solid var(--blue);
+    padding: 8px 16px;
+    margin: 10px 0;
+    color: var(--muted);
+    font-style: italic;
+    background: var(--surface2);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.92rem;
+  }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface2); color: var(--accent); font-weight: 600; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+
+  .warn-box {
+    background: rgba(248,113,113,.07);
+    border: 1px solid rgba(248,113,113,.3);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 0.93rem;
+  }
+  .warn-box strong { color: var(--red); }
+
+  .reco-box {
+    background: linear-gradient(135deg, rgba(245,185,66,.1), rgba(96,165,250,.08));
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 26px;
+    margin: 36px 0;
+  }
+  .reco-box h2 { border: none; margin: 0 0 12px; padding: 0; color: var(--accent); }
+
+  a { color: var(--blue); text-decoration: none; word-break: break-all; }
+  a:hover { text-decoration: underline; }
+
+  .sources { font-size: 0.85rem; color: var(--muted); }
+  .sources li { margin: 6px 0; }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .card, .stat, details { border-color: #ccc; background: #fafafa; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>🏆 Top 3 App nên làm cho thị trường Việt Nam</h1>
+  <div class="subtitle">Báo cáo nghiên cứu thị trường ứng dụng Android (Google Play / CH Play) &amp; pain point người dùng Việt</div>
+  <div class="meta">
+    <span class="badge">📅 Tháng 6/2026</span>
+    <span class="badge">📊 Dữ liệu đến Q1/2026 (Adjust, AppsFlyer, Q&amp;Me)</span>
+    <span class="badge">✅ 19 nhận định kiểm chứng / 6 bị bác bỏ</span>
+    <span class="badge">🤖 107 agent nghiên cứu</span>
+  </div>
+</header>
+
+<!-- ============ BỐI CẢNH THỊ TRƯỜNG ============ -->
+<h2>📈 Bối cảnh thị trường (đã kiểm chứng)</h2>
+
+<div class="stat-grid">
+  <div class="stat"><div class="num">2,88 tỷ</div><div class="label">lượt tải app năm 2025 — hạng 11 thế giới (theo Adjust)</div></div>
+  <div class="stat"><div class="num">127 tỷ giờ</div><div class="label">thời gian trong app năm 2025</div></div>
+  <div class="stat"><div class="num">7,3 giờ/ngày</div><div class="label">thời gian dùng smartphone (Q&amp;Me 3/2025)</div></div>
+  <div class="stat"><div class="num">~80%</div><div class="label">thời lượng bị 5 super-app chiếm (FB, Zalo, TikTok, YouTube, Messenger)</div></div>
+  <div class="stat"><div class="num">4%</div><div class="label">app trả phí trước — người Việt không thích trả tiền trước</div></div>
+  <div class="stat"><div class="num">41%</div><div class="label">giao dịch game qua ví điện tử (MoMo/ZaloPay)</div></div>
+</div>
+
+<ul>
+  <li><strong>Thị trường bão hòa về lượt tải</strong> — tăng trưởng hiện đến từ engagement. Dev nhỏ phải đánh ngách, thắng bằng <strong>retention</strong> chứ không chạy đua lượt tải.</li>
+  <li><strong>Chỉ ~2.330 publisher Việt</strong> trên Google Play (10.304 app) → đối thủ chính là app Trung Quốc/quốc tế <em>bản địa hóa kém</em>, không phải dev Việt khác.</li>
+  <li><strong>Mô hình hybrid (quảng cáo + IAP)</strong> là chuẩn: 55% app publisher Việt sống bằng quảng cáo, 31% có IAP.</li>
+</ul>
+
+<!-- ============ APP 1 ============ -->
+<div class="card rank1">
+  <h2>🥇 #1 — App phim ngắn (short-form drama) thuần Việt</h2>
+  <div class="why">
+    <strong>Vì sao:</strong> Thể loại nóng nhất hiện nay — lượt tải Q4/2025 <strong>tăng 271% YoY</strong>, doanh thu IAP 11,5 triệu USD/2025 (+73%), session trung bình 24,46 phút. Tết 2026: DramaBox/NetShort/DreamWave chiếm top chart VN, vượt cả TikTok về doanh thu IAP. Nhưng toàn bộ top đầu là <strong>app Trung Quốc chiếu phim Trung dịch máy</strong> — chưa ai làm nội dung Việt tử tế.
+  </div>
+
+  <h3>⚠️ Pain point người dùng Việt</h3>
+  <ul class="pains">
+    <li><strong>Giá cắt cổ</strong> — vài nghìn đồng cho 1 tập 2-3 phút; một bộ 60-100 tập tốn cả triệu đồng (NetShort: 129k chỉ xem được ~11 tập; DramaBox free ~1/3 bộ rồi 129k/tuần) <span class="level lv-high">RẤT CAO</span></li>
+    <li><strong>Trừ tiền bất thường, auto-renew khó hủy</strong> — review App Store VN: <em>"chưa mua gì cũng bị trừ 500.000đ"</em>; TikTok có hẳn trend "cách hủy gói gia hạn tự động NetShort" <span class="level lv-high">CAO</span></li>
+    <li><strong>Bẫy cliffhanger + paywall đặt đúng cao trào</strong>, xu tự động trừ không hỏi lại (CAND, aFamily phân tích hiệu ứng Zeigarnik) <span class="level lv-high">CAO</span></li>
+    <li><strong>Hệ thống xu rối rắm</strong> — xem 1 quảng cáo được 30 xu nhưng 1 tập tốn 40-60 xu; vừa thu tiền vừa nhét quảng cáo <span class="level lv-mid">TRUNG BÌNH-CAO</span></li>
+    <li><strong>Không có nội dung Việt</strong> — toàn phim Trung vietsub/thuyết minh AI chất lượng thấp; nội dung rập khuôn "tổng tài – ngoại tình – trả thù" <span class="level lv-mid">TRUNG BÌNH</span></li>
+    <li><strong>Không kiểm duyệt độ tuổi, không parental control</strong> — báo chí nhà nước đã lên tiếng → rủi ro bị siết là cơ hội cho app tuân thủ <span class="level lv-mid">TRUNG BÌNH</span></li>
+    <li><strong>Nghiện &amp; chi tiêu mất kiểm soát ở người trung niên</strong> — nhóm 40+ chiếm phần lớn doanh thu nạp; người dùng đua nhau tìm cách "xem chùa" → giá vượt khả năng chi trả của số đông <span class="level lv-high">RẤT CAO</span></li>
+  </ul>
+
+  <div class="opportunity">
+    <strong>💡 Khoảng trống cơ hội:</strong>
+    <ol>
+      <li><strong>Phim ngắn bối cảnh Việt</strong> (mẹ chồng nàng dâu, công sở VN, đất đai thừa kế) — sản xuất nội địa chi phí thấp + tier free có quảng cáo.</li>
+      <li><strong>Định giá minh bạch "chống bẫy"</strong>: 20-50k mở khóa trọn bộ, không auto-renew mặc định, hủy gói 1 chạm, thanh toán MoMo/ZaloPay → thông điệp "app phim ngắn không móc túi" rất dễ viral.</li>
+      <li><strong>"App an toàn cho cả nhà"</strong>: phân loại độ tuổi chuẩn VN, parental control, giới hạn chi tiêu ngày — lợi thế pháp lý khi cơ quan quản lý siết app ngoại.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ APP 2 ============ -->
+<div class="card rank2">
+  <h2>🥈 #2 — App quản lý chi tiêu tự động "made for Vietnam"</h2>
+  <div class="why">
+    <strong>Vì sao:</strong> Lượt cài app tài chính <strong>tăng 21% YoY Q1/2026</strong> (vượt mức 13% của khối INSEA) nhưng <strong>D1 retention chỉ 9%</strong> — người Việt liên tục thử app rồi bỏ vì app hiện có làm tệ. Khoảng trống "nhu cầu cao, nguồn cung kém" rõ nhất trong cả 3 hướng. Chi phí nội dung bằng 0 — phù hợp nhất cho team 1-2 người.
+  </div>
+
+  <h3>⚠️ Pain point người dùng Việt (trích trực tiếp từ Voz/Spiderum)</h3>
+  <ul class="pains">
+    <li><strong>Nhập tay mệt → bỏ cuộc</strong>: <em>"Ghi đc mấy bữa bỏ, mất tg vl"</em> (Voz); <em>"nhập được 2 năm là chán xóa rồi"</em>; chính blog MoMo thừa nhận tỷ lệ bỏ Money Lover sau vài tuần rất cao <span class="level lv-high">RẤT CAO</span></li>
+    <li><strong>Money Lover bắt trả phí riêng (~49k/tháng) cho liên kết ngân hàng</strong> NGOÀI gói Premium — mà kết nối còn hay rớt (Vietcombank, Techcombank, TPBank bị drop) <span class="level lv-high">CAO</span></li>
+    <li><strong>Tự động hóa nửa vời</strong>: đọc được SMS ngân hàng nhưng không tự phân loại, vẫn phải sửa tay từng dòng — dân IT phải tự chế n8n + Google Sheets <span class="level lv-mid">TRUNG BÌNH-CAO</span></li>
+    <li><strong>Quảng cáo dày ở bản free</strong>, có người trả Premium vẫn thấy quảng cáo / bị ép nâng cấp <span class="level lv-high">RẤT CAO</span></li>
+    <li><strong>Giá đắt so với thu nhập Việt</strong>: 500k-1tr/năm, không có gói nhỏ — <em>"em chỉ có nhu cầu note lại thu chi, ko quan tâm mấy cái chart"</em> (Voz) <span class="level lv-high">CAO</span></li>
+    <li><strong>Bóp tính năng hồi tố, "giữ con tin dữ liệu"</strong>: Money Lover/Misa siết bản free, vượt giới hạn là khóa dữ liệu cũ — bài Spiderum "Tớ đã xóa Money Lover" là điển hình <span class="level lv-high">CAO</span></li>
+    <li><strong>Đồng bộ kém, mất dữ liệu</strong> (kể cả Premium), giới hạn thiết bị + lo ngại quyền riêng tư dữ liệu tài chính (vụ Vietcombank cảnh báo Money Lover) <span class="level lv-mid">TRUNG BÌNH</span></li>
+    <li><strong>App ngoại không tiếng Việt, không hỗ trợ bank VN</strong> (Spendee, Money Manager) <span class="level lv-mid">TRUNG BÌNH</span></li>
+  </ul>
+
+  <div class="opportunity">
+    <strong>💡 Khoảng trống cơ hội:</strong>
+    <ol>
+      <li><strong>Tự đọc thông báo push biến động số dư</strong> của bank Việt (VCB, MB, Tech, BIDV, ACB...) + AI tự phân loại giao dịch, xử lý on-device (không xin user/pass ngân hàng → né rủi ro pháp lý). Pain lớn nhất, chưa app nào giải trọn.</li>
+      <li><strong>Mua đứt 99-199k trọn đời</strong>, không ads, không bóp tính năng hồi tố, không phí ẩn từng module.</li>
+      <li><strong>Dữ liệu thuộc về người dùng</strong>: export Excel/CSV miễn phí, backup Google Drive cá nhân, dùng offline 100% — tệp người đang bỏ sang Google Sheets/Notion chính là khách hàng chứng minh nhu cầu.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ APP 3 ============ -->
+<div class="card rank3">
+  <h2>🥉 #3 — Game casual/puzzle "tử tế": offline thật, quảng cáo tự trọng</h2>
+  <div class="why">
+    <strong>Vì sao:</strong> Vertical lớn nhất VN — <strong>1,29 tỷ lượt tải game/2025</strong>, sessions +15% YoY Q1/2026 (vượt benchmark toàn cầu 4%), IAP đạt <strong>259 triệu USD</strong> (theo Adjust). Nhưng retention thảm (D1 19% vs 28% toàn cầu, D7 chỉ 5%) vì các studio nhồi quảng cáo quá đà → cửa thắng nằm ở thiết kế giữ chân.
+  </div>
+
+  <h3>⚠️ Pain point người chơi Việt</h3>
+  <ul class="pains">
+    <li><strong>"Chơi 1 phút, quảng cáo 30 giây"</strong> — quảng cáo interstitial sau mỗi màn; cả một "ngành nội dung" tiếng Việt mọc lên chỉ để dạy chặn quảng cáo game <span class="level lv-high">RẤT CAO</span></li>
+    <li><strong>Quảng cáo ngày càng dài (60-90s)</strong>, nhiều lớp, "không click thoát ra được" (Voz 2025) <span class="level lv-high">CAO</span></li>
+    <li><strong>Game offline nhưng bắt mạng</strong> để ép xem quảng cáo → mẹo phổ biến nhất của người Việt là bật chế độ máy bay <span class="level lv-high">CAO</span></li>
+    <li><strong>Quảng cáo giả mạo gameplay (fake ads)</strong> — đã thành meme bị ghét trong cộng đồng game thủ Việt <span class="level lv-mid">TRUNG BÌNH-CAO</span></li>
+    <li><strong>Pay-to-win ngụy trang</strong>: 1945 Air Force (OneSoft) bị tố máy bay tốt giá ~$100, <em>"basically impossible without spending"</em> <span class="level lv-high">CAO</span></li>
+    <li><strong>Mất tiến trình khi đổi máy</strong> — không cloud save; có người nạp tiền xong bị reset trắng tay <span class="level lv-mid">TRUNG BÌNH</span></li>
+    <li><strong>Nóng máy, tụt pin do SDK quảng cáo</strong> — nghiêm trọng với máy Android tầm trung (phân khúc chủ đạo VN) <span class="level lv-mid">TRUNG BÌNH-CAO</span></li>
+    <li><strong>Nghịch lý willingness-to-pay</strong>: thread Voz dài nhiều trang về game "đáng bỏ tiền mua một lần" → nhóm chịu chi tồn tại nhưng không studio Việt nào phục vụ <span class="level lv-mid">TRUNG BÌNH</span></li>
+    <li><strong>(Góc nhìn dev)</strong> eCPM view Việt thấp hơn Mỹ 6-7 lần → dev nhồi quảng cáo để bù = vòng xoáy làm xấu trải nghiệm <span class="level lv-high">ĐỒNG THUẬN RỘNG</span></li>
+  </ul>
+
+  <div class="opportunity">
+    <strong>💡 Khoảng trống cơ hội:</strong>
+    <ol>
+      <li><strong>Puzzle tiếng Việt</strong> (đố chữ, ca dao, văn hóa Việt — gần như bỏ trống trên Google Play) + chơi 100% offline kể cả chế độ máy bay.</li>
+      <li><strong>Chỉ rewarded ads tự nguyện</strong> (không interstitial bắt buộc) + remove-ads 25-49k một lần + cloud save từ v1.</li>
+      <li><strong>"Quảng cáo trung thực" làm điểm bán hàng</strong> — quảng cáo đúng 100% gameplay, nhẹ pin → dùng chính sự "tử tế" làm thông điệp viral TikTok/Facebook group, chi phí UA thấp.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ MONETIZE ============ -->
+<h2>💰 Cách kiếm tiền phù hợp người Việt (áp dụng cho cả 3)</h2>
+<table>
+  <tr><th>Nguyên tắc</th><th>Chi tiết</th></tr>
+  <tr><td><strong>Hybrid là chuẩn</strong></td><td>Free + quảng cáo (rewarded là chính) + IAP/remove-ads giá nhỏ. KHÔNG làm app trả phí trước (chỉ 4% thị trường), KHÔNG subscription đắt.</td></tr>
+  <tr><td><strong>Thanh toán nội địa</strong></td><td>Ví điện tử chiếm 41% giao dịch game. Lưu ý: IAP trong app trên Google Play vẫn phải qua Google Play Billing — MoMo dùng được để nạp tài khoản Google Play; cần kiểm tra kỹ chính sách khi thiết kế.</td></tr>
+  <tr><td><strong>Bản địa hóa</strong></td><td>Tiếng Việt hoàn chỉnh + nội dung văn hóa Việt — lợi thế cạnh tranh tự nhiên trước app Trung/quốc tế.</td></tr>
+  <tr><td><strong>Cảnh báo eCPM</strong></td><td>View quảng cáo từ user Việt kiếm ít hơn Mỹ 6-7 lần (dev Việt trên Voz xác nhận). Thiết kế để IAP/remove-ads gánh doanh thu, hoặc nhắm thêm thị trường Tier-1.</td></tr>
+  <tr><td><strong>Giá kiểu Việt</strong></td><td>Giá trị nhỏ, tần suất cao; mua đứt 25-199k được đón nhận tốt hơn subscription 500k+/năm.</td></tr>
+</table>
+
+<!-- ============ KHUYẾN NGHỊ ============ -->
+<div class="reco-box">
+  <h2>🎯 Khuyến nghị</h2>
+  <ul>
+    <li><strong>Team 1-2 người</strong> → làm <strong>#2 (app chi tiêu)</strong>: chi phí nội dung bằng 0, pain point rõ và sâu nhất, đối thủ chính (Money Lover) đang bị cộng đồng quay lưng.</li>
+    <li><strong>Có khả năng sản xuất/mua nội dung video</strong> → <strong>#1 (phim ngắn Việt)</strong>: trần doanh thu cao nhất nhưng cần vốn nội dung; thị trường nóng, nên vào nhanh vì mức tăng 271% có thể không bền.</li>
+    <li><strong>#3 (game casual)</strong>: dễ làm nhất về kỹ thuật nhưng cạnh tranh user acquisition khốc liệt nhất.</li>
+  </ul>
+</div>
+
+<!-- ============ ĐỘ TIN CẬY ============ -->
+<div class="warn-box">
+  <strong>⚠️ Lưu ý độ tin cậy:</strong>
+  <ul>
+    <li>Số liệu lớn (2,88 tỷ lượt tải, 259M USD IAP) đến từ <strong>Adjust</strong> — chỉ đo ~5.000 app dùng SDK của họ, là <strong>ước tính thiếu</strong>; trích dẫn nên kèm "theo Adjust".</li>
+    <li>Số 7,3 giờ/ngày từ khảo sát panel online tự báo cáo (Q&amp;Me), có thể thiên lệch về heavy user.</li>
+    <li>Mức tăng 271% của phim ngắn rất nóng nhưng <strong>có thể không bền</strong>.</li>
+    <li>Các con số <strong>bị bác qua kiểm chứng</strong> (đừng dùng nếu gặp ở bài khác): "VN hạng 4 thế giới với 5,6 tỷ lượt tải", "finance sessions +84%", "74% thích rewarded ads", "doanh thu 865 triệu USD năm 2022".</li>
+  </ul>
+</div>
+
+<!-- ============ NGUỒN ============ -->
+<h2>📚 Nguồn chính</h2>
+<details open>
+  <summary>Dữ liệu thị trường (primary)</summary>
+  <ul class="sources">
+    <li><a href="https://www.adjust.com/blog/vietnam-app-trends-2026/">Adjust — Vietnam App Trends 2026 (dữ liệu 1/2024–3/2026)</a></li>
+    <li><a href="https://www.adjust.com/blog/vietnam-app-trends-2025/">Adjust — Vietnam App Trends 2025</a></li>
+    <li><a href="https://www.appsflyer.com/resources/reports/app-marketing-vietnam/">AppsFlyer — App Marketing Vietnam 2025 (13,6 tỷ installs 2017-2025)</a></li>
+    <li><a href="https://qandme.net/en/report/viet-nam-mobile-app-popularity-2025.html">Q&amp;Me — Vietnam Mobile App Popularity 2025</a></li>
+    <li><a href="https://42matters.com/vietnam-app-market-statistics">42matters — Vietnam App Market Statistics (2/2025)</a></li>
+    <li><a href="https://tuoitre.vn/voi-1-29-ti-luot-tai-nguoi-dung-viet-choi-game-di-dong-nhieu-va-lau-hang-dau-khu-vuc-20260528141837525.htm">Tuổi Trẻ (28/5/2026) — 1,29 tỷ lượt tải game</a></li>
+    <li><a href="https://ocd.vn/bao-cao-thi-truong-ung-dung-di-dong-viet-nam-2026/">OCD.vn — Báo cáo thị trường ứng dụng di động VN 2026</a></li>
+    <li><a href="https://ppc.land/vietnams-app-market-hits-2-88b-downloads-what-the-data-really-shows/">ppc.land — Vietnam 2.88B downloads analysis</a></li>
+  </ul>
+</details>
+<details>
+  <summary>Pain point #1 — App phim ngắn</summary>
+  <ul class="sources">
+    <li><a href="https://vnexpress.net/ung-dung-phim-ngan-len-ngoi-ngay-tet-5041672.html">VnExpress — Ứng dụng phim ngắn lên ngôi ngày Tết</a></li>
+    <li><a href="https://cand.vn/ly-luan/phim-ngan-chieu-mang-giai-tri-hay-bay-van-hoa--i784170/">CAND — Phim ngắn chiếu mạng: giải trí hay bẫy văn hóa</a></li>
+    <li><a href="https://nhandan.vn/short-drama-tu-con-sot-man-hinh-doc-den-thach-thuc-van-hoa-post916612.html">Nhân Dân — Short drama: từ cơn sốt đến thách thức văn hóa</a></li>
+    <li><a href="https://vnexpress.net/nguoi-trung-nien-phat-cuong-vi-phim-ngan-ngon-tinh-4815237.html">VnExpress — Người trung niên phát cuồng vì phim ngắn</a></li>
+    <li><a href="https://pam.net.vn/cach-xem-dramabox-mien-phi-moi-nhat-27808">pam.net.vn — Cách xem DramaBox miễn phí (hệ sinh thái "xem chùa")</a></li>
+    <li><a href="https://vnreview.vn/threads/con-sot-short-drama-dip-tet-binh-ngo-2026-khi-phim-ngan-3-phut-soan-ngoi-cac-ong-lon-giai-tri-truyen-thong.79358/">VnReview — Cơn sốt short drama Tết Bính Ngọ 2026</a></li>
+  </ul>
+</details>
+<details>
+  <summary>Pain point #2 — App quản lý chi tiêu</summary>
+  <ul class="sources">
+    <li><a href="https://voz.vn/t/cac-bac-co-dung-app-quan-ly-tai-chinh-chi-tieu-nao-ko.457659/">Voz — "Các bác có dùng app quản lý tài chính chi tiêu nào ko"</a></li>
+    <li><a href="https://voz.vn/t/money-lover-thu-phi-cac-bac-co-nang-cap-len-khong.636227/">Voz — "Money Lover thu phí, các bác có nâng cấp lên không"</a></li>
+    <li><a href="https://voz.vn/t/cac-thim-theo-doi-thu-chi-ca-nhan-the-nao.457285/">Voz — "Các thím theo dõi thu chi cá nhân thế nào"</a></li>
+    <li><a href="https://spiderum.com/bai-dang/To-da-xoa-ung-dung-Money-lover-w1abUPHu0xZn">Spiderum — "Tớ đã xóa ứng dụng Money Lover"</a></li>
+    <li><a href="https://www.momo.vn/blog/ung-dung-quan-ly-tai-chinh-ca-nhan-pho-bien-nhat-c103dt2282">MoMo Blog 2026 — App quản lý tài chính phổ biến nhất</a></li>
+    <li><a href="https://thanhnien.vn/ung-dung-viet-money-lover-co-nguy-co-lam-mat-tai-khoan-185579069.htm">Thanh Niên — Vietcombank cảnh báo Money Lover</a></li>
+    <li><a href="https://ybox.vn/guong-mat/ceo-money-lover-nguoi-viet-luon-muon-san-pham-tot-nhung-lai-khong-thich-tra-tien-264285">YBOX — CEO Money Lover: "Người Việt muốn sản phẩm tốt nhưng không thích trả tiền"</a></li>
+  </ul>
+</details>
+<details>
+  <summary>Pain point #3 — Game casual</summary>
+  <ul class="sources">
+    <li><a href="https://voz.vn/t/chan-quang-cao-trong-game.911618/">Voz — "Chặn quảng cáo trong game"</a></li>
+    <li><a href="https://voz.vn/t/quang-cao-in-game.1034423/">Voz — "Quảng cáo in-game" (quảng cáo 60-70s)</a></li>
+    <li><a href="https://voz.vn/t/game-mobile-phai-bo-tien-ra-mua-ma-cac-bac-thay-xung-dang-nhat.524885/page-2">Voz — "Game mobile đáng bỏ tiền mua nhất"</a></li>
+    <li><a href="https://voz.vn/t/admob-view-viet-%C4%91uoc-it-tien-qua-nhi-may-bac.140915/">Voz — "AdMob view Việt được ít tiền quá" (eCPM thấp 6-7 lần)</a></li>
+    <li><a href="https://appgrooves.com/android/com.os.airforce/1945-air-force/onesoft/negative">AppGrooves — Review tiêu cực 1945 Air Force (OneSoft)</a></li>
+    <li><a href="https://cellphones.com.vn/sforum/nhung-manh-quang-cao-nha-phat-hanh-thich-dung-de-lua-game-thu">Sforum — Mánh quảng cáo "lừa" game thủ</a></li>
+    <li><a href="https://gamek.vn/nap-tien-de-thang-game-thu-viet-du-ghet-bo-nhung-van-buoc-phai-lam-quen-voi-dieu-nay-20200505005342685.chn">GameK — "Nạp tiền để thắng", game thủ Việt ghét nhưng phải quen</a></li>
+  </ul>
+</details>
+
+<footer>
+  Báo cáo tổng hợp ngày 11/06/2026 · Nghiên cứu đa nguồn có kiểm chứng chéo (3 phiếu đối nghịch/nhận định) ·
+  Dữ liệu vendor (Adjust/AppsFlyer) chỉ phản ánh app dùng SDK tương ứng — con số tuyệt đối là ước tính thiếu.
+</footer>
+
+</div>
+</body>
+</html>
