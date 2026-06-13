@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo cáo Pain Points 4 lĩnh vực — Việt Nam 06/2026</title>
+<style>
+  :root {
+    --bg: #0d0f15;
+    --surface: #161a24;
+    --surface2: #1d2230;
+    --border: #2a3042;
+    --text: #e9ebf2;
+    --muted: #98a0b6;
+    --accent: #a78bfa;
+    --pink: #f472b6;
+    --gold: #fbbf24;
+    --green: #34d399;
+    --red: #f87171;
+    --blue: #60a5fa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .container { max-width: 940px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  header {
+    text-align: center;
+    padding: 48px 24px 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  header h1 {
+    font-size: 1.9rem;
+    background: linear-gradient(90deg, #a78bfa, #f472b6, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+  }
+  header .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 740px; margin: 0 auto; }
+  header .meta { margin-top: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  h2 { font-size: 1.5rem; margin: 48px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+  h3 { font-size: 1.12rem; margin: 24px 0 12px; color: var(--accent); }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 24px 0; }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.7rem; font-weight: 700; color: var(--accent); }
+  .stat .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin: 22px 0;
+  }
+  .card.rank1 { border-color: rgba(251,191,36,.5); box-shadow: 0 0 0 1px rgba(251,191,36,.15); }
+  .card.rank2 { border-color: rgba(167,139,250,.4); }
+
+  .vote { font-family: 'Consolas', monospace; font-size: 0.78rem; padding: 1px 8px; border-radius: 6px; }
+  .v-ok { background: rgba(52,211,153,.14); color: var(--green); border: 1px solid rgba(52,211,153,.4); }
+  .v-warn { background: rgba(251,191,36,.12); color: var(--gold); border: 1px solid rgba(251,191,36,.4); }
+  .v-kill { background: rgba(248,113,113,.14); color: var(--red); border: 1px solid rgba(248,113,113,.4); }
+
+  .metricbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .metric { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: 0.84rem; flex: 1; min-width: 130px; }
+  .metric b { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: .04em; }
+
+  .level { display: inline-block; font-size: 0.72rem; border-radius: 999px; padding: 1px 10px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+  .lv-high { background: rgba(248,113,113,.15); color: var(--red); border: 1px solid rgba(248,113,113,.4); }
+  .lv-mid  { background: rgba(251,191,36,.12); color: var(--gold); border: 1px solid rgba(251,191,36,.4); }
+
+  ul.data { list-style: none; margin: 12px 0; }
+  ul.data li { padding: 8px 14px 8px 30px; position: relative; border-bottom: 1px dashed var(--border); font-size: 0.94rem; }
+  ul.data li:last-child { border-bottom: none; }
+  ul.data li::before { content: "📊"; position: absolute; left: 6px; top: 8px; font-size: 0.8rem; }
+  ul.pains li::before { content: "⚠"; color: var(--red); }
+  ul.data li b, ul.data li strong { color: var(--gold); }
+
+  .opportunity { background: rgba(52,211,153,.07); border: 1px solid rgba(52,211,153,.3); border-radius: 12px; padding: 16px 20px; margin-top: 16px; font-size: 0.95rem; }
+  .opportunity strong { color: var(--green); }
+
+  .warn-box { background: rgba(248,113,113,.07); border: 1px solid rgba(248,113,113,.3); border-radius: 12px; padding: 16px 20px; margin: 16px 0; font-size: 0.92rem; }
+  .warn-box strong { color: var(--red); }
+  .info-box { background: rgba(96,165,250,.07); border: 1px solid rgba(96,165,250,.3); border-radius: 12px; padding: 16px 20px; margin: 16px 0; font-size: 0.92rem; }
+  .info-box strong { color: var(--blue); }
+
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.88rem; }
+  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface2); color: var(--accent); font-weight: 600; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+
+  .src { font-size: 0.84rem; color: var(--muted); margin-top: 14px; }
+  .src a { color: var(--blue); text-decoration: none; word-break: break-all; }
+  .src a:hover { text-decoration: underline; }
+
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  details ul { margin: 12px 0 0 18px; font-size: 0.88rem; }
+  details li { margin: 6px 0; }
+  details a { color: var(--blue); text-decoration: none; word-break: break-all; }
+
+  a { color: var(--blue); }
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .card, .stat, details { border-color: #ccc; background: #fafafa; }
+    header h1 { color: #6d28d9; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Pain Points cấp thiết của người dùng Việt Nam</h1>
+  <p class="subtitle">Các "điểm đau" đau khổ &amp; cấp thiết nhất trên 4 lĩnh vực — Kinh doanh/SME · Luật &amp; Thuế · Y tế · Giáo dục — soi dưới góc độ cơ hội làm sản phẩm số / app / AI.</p>
+  <div class="meta">
+    <span class="badge">🇻🇳 Trọng tâm Việt Nam</span>
+    <span class="badge">📅 06/2026</span>
+    <span class="badge">🔬 Deep research đa nguồn</span>
+    <span class="badge">✅ Xác minh đối nghịch 3 phiếu</span>
+  </div>
+</header>
+
+<h2>Phương pháp &amp; độ tin cậy</h2>
+<div class="stat-grid">
+  <div class="stat"><div class="num">6</div><div class="lbl">Góc tìm kiếm</div></div>
+  <div class="stat"><div class="num">30</div><div class="lbl">Nguồn fetch</div></div>
+  <div class="stat"><div class="num">122</div><div class="lbl">Claim trích xuất</div></div>
+  <div class="stat"><div class="num">22</div><div class="lbl">Claim xác nhận</div></div>
+  <div class="stat"><div class="num">3</div><div class="lbl">Claim bị bác bỏ</div></div>
+  <div class="stat"><div class="num">113</div><div class="lbl">Agent đã chạy</div></div>
+</div>
+<p style="color:var(--muted);font-size:.93rem">Mỗi số liệu được <strong style="color:var(--text)">3 agent độc lập phản biện</strong> (cố bác bỏ). Chỉ giữ claim khi ≤1 phiếu bác. Ký hiệu <span class="vote v-ok">3-0 ✓</span> = cả 3 xác nhận · <span class="vote v-warn">2-1</span> = qua nhưng có nghi ngờ · <span class="vote v-kill">1-2 / 0-3</span> = bị loại.</p>
+
+<div class="warn-box">
+  <strong>⚠️ Phân bố bằng chứng KHÔNG đều giữa 4 lĩnh vực:</strong> Luật-Thuế &amp; Kinh doanh/SME có bằng chứng định lượng <strong>rất mạnh</strong> (nguồn cấp 1: NSO, FiinGroup, Nghị quyết QH). Y tế <strong>vững nhưng hẹp</strong> (chủ yếu 1 nguồn chính phủ). <strong>Giáo dục yếu nhất</strong> — chỉ 1 số liệu chi tiêu cũ (2020) sống sót, 2 claim diễn giải tiềm năng đều bị bác bỏ. Yêu cầu đối chiếu <strong>số liệu toàn cầu định lượng gần như chưa được đáp ứng</strong>.
+</div>
+
+<h2>🔥 Xếp hạng pain point "đau khổ" nhất</h2>
+<p style="color:var(--muted);font-size:.93rem">Tiêu chí: Severity × Frequency × Willingness-to-pay × Quy mô dân số ảnh hưởng × Độ chắc bằng chứng.</p>
+<table>
+  <thead><tr><th>#</th><th>Pain point</th><th>Lĩnh vực</th><th>Quy mô ảnh hưởng</th><th>Severity</th><th>WTP</th><th>Bằng chứng</th></tr></thead>
+  <tbody>
+    <tr><td>🥇 1</td><td><b>Bỏ thuế khoán → buộc kê khai thuế điện tử</b></td><td>Luật &amp; Thuế</td><td>~3,7 triệu hộ (tổng ~5 triệu)</td><td><span class="level lv-high">Rất cao</span></td><td>Cao + bắt buộc</td><td><span class="vote v-ok">3-0 ✓</span></td></tr>
+    <tr><td>🥈 2</td><td><b>Nghẽn vốn / áp lực dòng tiền SME</b></td><td>Kinh doanh</td><td>95% DN; chỉ 9,3% có tín dụng</td><td><span class="level lv-high">Rất cao</span></td><td>Cao</td><td><span class="vote v-ok">3-0 ✓</span></td></tr>
+    <tr><td>🥉 3</td><td><b>Áp lực sinh tồn &amp; đào thải DN</b></td><td>Kinh doanh</td><td>227,2k DN rút lui 2025</td><td><span class="level lv-high">Cao</span></td><td>TB–cao</td><td><span class="vote v-ok">3-0 ✓</span></td></tr>
+    <tr><td>4</td><td><b>Hạ tầng &amp; liên thông dữ liệu y tế</b></td><td>Y tế</td><td>34/34 tỉnh, ~30 triệu hồ sơ</td><td><span class="level lv-mid">TB–cao</span></td><td>TB (nhà nước dẫn)</td><td><span class="vote v-ok">3-0 ✓</span></td></tr>
+    <tr><td>5</td><td><b>Chi phí giáo dục / WTP</b> (pain chưa định vị)</td><td>Giáo dục</td><td>&gt;7 triệu VND/người học/năm</td><td><span class="level lv-mid">Chưa rõ</span></td><td>Có tín hiệu</td><td><span class="vote v-ok">3-0 ✓</span></td></tr>
+  </tbody>
+</table>
+<div class="info-box"><strong>Kết luận nhanh:</strong> Pain point đau nhất &amp; dễ thương mại hóa nhất nằm ở <strong>giao thoa Luật-Thuế ↔ Kinh doanh/SME</strong>. Cú bỏ thuế khoán từ 01/01/2026 là "cửa sổ vàng" đang mở ngay lúc này.</div>
+
+<!-- ===== 1. LUẬT & THUẾ ===== -->
+<h2>1. ⚖️ Luật &amp; Thuế — pain point ĐAU NHẤT &amp; thương mại hóa cao nhất</h2>
+
+<div class="card rank1">
+  <h3>1.1. Bỏ hoàn toàn thuế khoán → ~3,7 triệu hộ buộc chuyển sang kê khai thuế điện tử <span class="vote v-ok">3-0 ✓</span></h3>
+  <ul class="data">
+    <li>Từ <b>01/01/2026</b>, Việt Nam <b>xóa bỏ hoàn toàn thuế khoán</b> cho hộ kinh doanh (sớm 6 tháng so kế hoạch).</li>
+    <li><b>~3,7 triệu hộ</b> &amp; cá nhân kinh doanh phải chuyển sang <b>kê khai thuế điện tử dựa trên doanh thu thực</b>.</li>
+    <li>Tổng quy mô <b>~5 triệu hộ cá thể</b> (2,54 triệu hộ thường xuyên tính đến 10/2025; ~3,6 triệu hộ cuối 2024).</li>
+    <li>Tính đến 3/2025: chỉ <b>~6.100 hộ</b> kê khai vs <b>~2 triệu hộ</b> nộp khoán → gần như toàn bộ phải học quy trình <b>hoàn toàn mới</b>.</li>
+  </ul>
+  <div class="warn-box"><strong>Mức độ "đau" (khảo sát):</strong> 73% hộ thiếu kiến thức/kỹ năng công nghệ · 53% thấy thủ tục phức tạp · 49% lo chi phí/thời gian quản lý hóa đơn.</div>
+  <div class="metricbar">
+    <div class="metric"><b>Severity</b><span class="level lv-high">Rất cao</span></div>
+    <div class="metric"><b>Frequency</b>Hàng tháng/quý</div>
+    <div class="metric"><b>Willingness to pay</b>Cao + bắt buộc theo luật</div>
+    <div class="metric"><b>Thời điểm</b>🔥 Cực nóng (đang diễn ra)</div>
+  </div>
+  <div class="opportunity"><strong>💡 Cơ hội sản phẩm:</strong> Phần mềm sổ sách/hóa đơn điện tử/kê khai thuế <strong>đơn giản, giá rẻ, AI-first</strong> hướng tới hộ kinh doanh nhỏ <strong>không rành công nghệ</strong>. Khoảng trống lớn nhất — phần mềm hiện có (MISA, Bizzi…) chủ yếu phục vụ DN có kế toán, chưa tối ưu cho ~3,7 triệu hộ nhỏ vừa chuyển đổi. Khung pháp lý: NQ 198/2025/QH15, NQ 68-NQ/TW, NĐ 70/2025/NĐ-CP. Kỳ kê khai đầu hạn <b>30/4/2026</b>.</div>
+  <p class="src"><b>Nguồn:</b> <a href="https://www.vietnamplus.vn/bo-ap-dung-thue-khoan-ho-kinh-doanh-buoc-vao-cuoc-choi-moi-post1042297.vnp">VietnamPlus</a> · <a href="https://vnexpress.net/bo-thue-khoan-ho-kinh-doanh-tinh-thue-the-nao-tu-2026-4992081.html">VnExpress</a> · <a href="https://diendandoanhnghiep.vn/thay-doi-thue-khoan-ho-kinh-doanh-se-dong-gop-1-trong-muc-tieu-tang-truong-10-10165664.html">Diễn đàn DN</a> · <a href="https://tuoitre.vn/ho-kinh-doanh-chuyen-doi-so-bat-buoc-bo-thue-khoan-giup-lam-quen-may-tinh-tien-20250525091149628.htm">Tuổi Trẻ</a></p>
+</div>
+
+<div class="card">
+  <h3>1.2. Kê khai thuế &amp; kiểm tra hợp lệ hóa đơn — đã có giải pháp, còn khoảng trống ngách <span class="vote v-ok">3-0 ✓</span></h3>
+  <p>Pain point kê khai &amp; kiểm tra hợp lệ hóa đơn đã có phần mềm thương mại (MISA AMIS: kê khai/nộp thuế trên phần mềm, tự kiểm tra hợp lệ hóa đơn, cảnh báo nhà cung cấp rủi ro) — <b>xác nhận pain point có thật &amp; đang thương mại hóa</b>.</p>
+  <div class="warn-box"><strong>⚠️ Cảnh báo độ tin cậy:</strong> Nguồn là trang marketing — chỉ chứng minh <strong>tính năng được cung cấp</strong>, KHÔNG chứng minh hiệu quả. Claim "tiết kiệm 80-90% thời gian" đã <strong>bị bác bỏ hoàn toàn</strong> <span class="vote v-kill">0-3</span>.</div>
+  <div class="opportunity"><strong>💡 Khoảng trống:</strong> thị trường ngách <strong>hộ kinh doanh siêu nhỏ</strong> mới chuyển đổi (~3,7-5 triệu hộ) vẫn chưa được phục vụ tốt.</div>
+  <p class="src"><b>Nguồn:</b> <a href="https://amis.misa.vn/en/accounting/">MISA AMIS</a></p>
+</div>
+
+<!-- ===== 2. KINH DOANH / SME ===== -->
+<h2>2. 💼 Kinh doanh / SME — pain point sống còn</h2>
+
+<div class="card rank2">
+  <h3>2.1. Nghẽn vốn cấu trúc — khoảng trống thị trường lớn nhất <span class="vote v-ok">3-0 ✓</span></h3>
+  <ul class="data">
+    <li>Chỉ <b>9,3% SME</b> tiếp cận được tín dụng ngân hàng, so với <b>56,1% ở DN lớn</b>.</li>
+    <li>SME chiếm <b>95% tổng số DN</b> (~867.000 đơn vị) nhưng tạo <b>&lt;20% doanh thu</b>.</li>
+    <li>SME chiếm <b>98,6% người vay</b> nhưng chỉ tiếp cận <b>&lt;18% tổng dư nợ</b> tín dụng toàn hệ thống.</li>
+    <li>Tới <b>75% SME</b> phải đứng ngoài dòng vốn chính thống.</li>
+  </ul>
+  <div class="metricbar">
+    <div class="metric"><b>Severity</b><span class="level lv-high">Rất cao</span></div>
+    <div class="metric"><b>Frequency</b>Liên tục (dòng tiền)</div>
+    <div class="metric"><b>Willingness to pay</b>Cao</div>
+  </div>
+  <div class="opportunity"><strong>💡 Cơ hội sản phẩm:</strong> Fintech/SME lending, <strong>scoring tín dụng bằng AI</strong>, công cụ quản trị dòng tiền, sản phẩm <strong>chuẩn bị hồ sơ vay</strong> tự động.</div>
+  <p class="src"><b>Nguồn:</b> <a href="https://fiingroup.vn/upload/docs/%5BEN%5D-FiinGroup-Vietnam-SME-Risk-Landscape.pdf">FiinGroup (PDF)</a> · <a href="https://bbw.vn/chi-9-3-sme-tai-viet-nam-tiep-can-duoc-tin-dung-ngan-hang-54254.html">bbw.vn</a> · <a href="https://cafef.vn/khoi-thong-diem-nghen-von-doanh-nghiep-sme-tim-giai-phap-cuu-minh-truoc-ap-luc-dong-tien-188260606123705141.chn">CafeF</a></p>
+</div>
+
+<div class="card">
+  <h3>2.2. Áp lực sinh tồn &amp; đào thải doanh nghiệp <span class="vote v-ok">3-0 ✓</span></h3>
+  <ul class="data">
+    <li><b>227,2 nghìn DN rút lui</b> khỏi thị trường 2025 (+14,8%) — bình quân <b>18,9 nghìn DN/tháng</b>.</li>
+    <li><b>35,9 nghìn DN giải thể</b> (+66,1% — đóng cửa vĩnh viễn).</li>
+    <li>297,5 nghìn DN gia nhập (+27,4%) — chỉ gấp 1,3 lần số rút lui.</li>
+    <li>5T2025: ~111,6 nghìn rút lui ≈ ~111,8 nghìn thành lập/quay lại; 74,6 nghìn tạm ngừng (+12,8%).</li>
+  </ul>
+  <div class="info-box"><strong>⚖️ Góc nhìn cân bằng:</strong> Cùng báo cáo NSO có khung tích cực — gia nhập vượt rút lui (+~70k ròng), niềm tin kinh doanh kỷ lục dưới NQ68. Nên "đau khổ sinh tồn" là <strong>một chiều</strong>, dù con số tuyệt đối lớn là thật.</div>
+  <div class="opportunity"><strong>💡 Cơ hội sản phẩm:</strong> Công cụ số quản trị dòng tiền, vận hành, kế toán cho DN siêu nhỏ/nhỏ.</div>
+  <p class="src"><b>Nguồn:</b> <a href="https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/buc-tranh-phat-trien-doanh-nghiep-viet-nam-nam-2025/">NSO — Bức tranh DN 2025</a> · <a href="https://vneconomy.vn/5-thang-2025-hon-111-6-nghin-doanh-nghiep-rut-lui-khoi-thi-truong-tuong-duong-so-doanh-nghiep-moi-va-tro-lai-hoat-dong.htm">VnEconomy</a></p>
+</div>
+
+<!-- ===== 3. Y TẾ ===== -->
+<h2>3. 🏥 Y tế — pain point hạ tầng &amp; dữ liệu trên nền số hóa nhanh</h2>
+
+<div class="card">
+  <h3>3.1. Hạ tầng IT, bảo mật &amp; liên thông dữ liệu y tế <span class="vote v-ok">3-0 ✓</span></h3>
+  <ul class="data">
+    <li><b>34/34 tỉnh/thành</b> đã triển khai Sổ sức khỏe điện tử trên VNeID (tính đến 7/2025).</li>
+    <li><b>24.429.721 hồ sơ</b> Sổ sức khỏe điện tử; tích hợp gần <b>21 triệu tài khoản BHYT</b> (tăng lên ~30 triệu hồ sơ tính đến 3/2026).</li>
+  </ul>
+  <ul class="data pains">
+    <li>Đường truyền IT chưa ổn định.</li>
+    <li>Lo ngại bảo mật: <b>~2.000-3.000 vụ mua bán dữ liệu cá nhân/tháng</b>, ~2/3 công dân bị ảnh hưởng.</li>
+    <li>Phần mềm dùng chung <b>thiếu liên thông/đồng bộ</b> giữa các tuyến/vùng; internet nông thôn yếu.</li>
+  </ul>
+  <div class="metricbar">
+    <div class="metric"><b>Severity</b><span class="level lv-mid">TB–cao</span></div>
+    <div class="metric"><b>Willingness to pay</b>TB (nhà nước dẫn dắt)</div>
+  </div>
+  <div class="opportunity"><strong>💡 Cơ hội sản phẩm:</strong> Giải pháp <strong>liên thông dữ liệu</strong> giữa các tuyến, <strong>bảo mật dữ liệu y tế</strong>, phần mềm y tế tuyến cơ sở. Hướng người dùng cuối (đặt khám, telehealth, quản lý bệnh mạn tính) là khoảng trống cần xác minh thêm.</div>
+  <p class="src"><b>Nguồn:</b> <a href="https://www.baochinhphu.vn/lien-thong-so-suc-khoe-dien-tu-toi-tat-ca-co-so-kham-chua-benh-trong-nam-2025-102250720150929958.htm">Báo Chính phủ — Liên thông Sổ sức khỏe điện tử</a></p>
+</div>
+
+<!-- ===== 4. GIÁO DỤC ===== -->
+<h2>4. 🎓 Giáo dục — tín hiệu sẵn sàng chi trả, pain point cụ thể chưa định vị</h2>
+
+<div class="card">
+  <h3>4.1. Hộ gia đình sẵn sàng chi cho giáo dục <span class="vote v-ok">3-0 ✓</span> <span style="font-size:.8rem;color:var(--muted)">(dữ liệu cũ 2020)</span></h3>
+  <ul class="data">
+    <li>Năm 2020, hộ gia đình chi trung bình <b>&gt;7,0 triệu VND/thành viên đang đi học/năm</b>, tăng <b>~7,0%</b> so với 2018.</li>
+  </ul>
+  <div class="warn-box"><strong>⚠️ Lĩnh vực bằng chứng YẾU NHẤT:</strong> dữ liệu đã 6 năm (2020), chỉ là <strong>tín hiệu chi tiêu chung</strong>, KHÔNG định vị pain point cụ thể có thể thương mại hóa. Hai claim mạnh hơn — "Việt Nam là nước chi tiêu giáo dục cao, lĩnh vực đầu tư tiềm năng" và "khoảng trống VC cho AI B2B giáo dục" — đều <strong>đã bị bác bỏ</strong> <span class="vote v-kill">1-2</span>.</div>
+  <div class="opportunity"><strong>💡 Hướng đi:</strong> Cần nghiên cứu sâu thêm để định vị pain point cụ thể (chi phí học thêm, áp lực thi cử, thiếu giáo viên, đánh giá năng lực) với dữ liệu 2024-2026.</div>
+  <p class="src"><b>Nguồn:</b> <a href="https://www.gso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/09/chi-tieu-cho-giao-duc-dao-tao-cua-cac-ho-gia-dinh-o-viet-nam-nhung-nam-gan-day/">GSO — Chi tiêu giáo dục hộ gia đình</a></p>
+</div>
+
+<!-- ===== REFUTED ===== -->
+<h2>❌ Các claim đã BỊ BÁC BỎ (minh bạch)</h2>
+<p style="color:var(--muted);font-size:.93rem">Để tránh truyền bá số liệu sai, đây là các claim <strong style="color:var(--text)">không qua được kiểm chứng đối nghịch</strong> — đừng dùng làm căn cứ:</p>
+<table>
+  <thead><tr><th>Claim</th><th>Phiếu</th><th>Lý do</th></tr></thead>
+  <tbody>
+    <tr><td>"Tự động hóa kế toán giảm 80-90% thời gian xử lý"</td><td><span class="vote v-kill">0-3</span></td><td>Không có bằng chứng định lượng độc lập (copy marketing MISA)</td></tr>
+    <tr><td>"Việt Nam là nước chi tiêu giáo dục cao → lĩnh vực đầu tư tiềm năng"</td><td><span class="vote v-kill">1-2</span></td><td>Diễn giải quá đà từ 1 số liệu chi tiêu cũ</td></tr>
+    <tr><td>"Khoảng trống B2B AI vì VC chỉ ưu tiên B2C"</td><td><span class="vote v-kill">1-2</span></td><td>Không đủ bằng chứng; nguồn blog/quan điểm</td></tr>
+  </tbody>
+</table>
+
+<!-- ===== CAVEATS & OPEN QUESTIONS ===== -->
+<h2>⚠️ Giới hạn &amp; câu hỏi mở</h2>
+<details open>
+  <summary>Caveats — giới hạn của báo cáo</summary>
+  <ul>
+    <li><b>Phân bố bằng chứng không đều:</b> Luật-Thuế &amp; SME rất mạnh; Y tế vững nhưng hẹp; Giáo dục yếu nhất.</li>
+    <li><b>Góc nhìn "pain" một chiều:</b> số liệu DN rút lui được khung "đau khổ", nhưng bức tranh tổng có cả mặt tích cực.</li>
+    <li><b>Tính thời điểm cao:</b> pain point thuế khoán phụ thuộc thực thi 01/01/2026 &amp; kỳ kê khai đầu (hạn 30/4/2026) — cửa sổ rất nóng nhưng nhanh bão hòa.</li>
+    <li><b>Nguồn marketing:</b> bằng chứng giải pháp hiện có (MISA) chỉ chứng minh tính năng, không phải hiệu quả.</li>
+    <li><b>Thiếu đối chiếu toàn cầu định lượng:</b> hầu hết số liệu là Việt Nam.</li>
+    <li><b>Một số con số lệch nhẹ giữa nguồn</b> (74,6k vs 78,8k DN tạm ngừng; &lt;18% vs &lt;20% dư nợ; 70% vs 75% SME ngoài vốn) — do thời điểm/cách gộp.</li>
+  </ul>
+</details>
+<details>
+  <summary>Câu hỏi mở — cần nghiên cứu tiếp nếu làm sản phẩm</summary>
+  <ul>
+    <li><b>WTP cụ thể</b> của ~3,7-5 triệu hộ kinh doanh cho phần mềm kê khai thuế là bao nhiêu VND/tháng? % tự làm vs thuê dịch vụ? Nhà nước có cấp <b>phần mềm kế toán dùng chung MIỄN PHÍ</b> — thu hẹp khoảng trống thương mại đến mức nào?</li>
+    <li><b>Pain point giáo dục cụ thể</b> nào (học thêm, thi cử, thiếu giáo viên, đánh giá năng lực) có bằng chứng định lượng 2024-2026 và tiềm năng app/AI cao nhất?</li>
+    <li><b>Số liệu/xu hướng toàn cầu</b> đối chiếu (quy mô HealthTech/EdTech/SME fintech, WTP, tỷ lệ áp dụng) cho từng lĩnh vực.</li>
+    <li>Trong <b>Y tế</b>, ngoài hạ tầng (nhà nước dẫn dắt), pain point hướng người dùng cuối nào (đặt khám, telehealth, bệnh mạn tính) có khoảng trống thương mại &amp; WTP rõ?</li>
+  </ul>
+</details>
+
+<!-- ===== SOURCES ===== -->
+<h2>📚 Danh mục nguồn tham khảo</h2>
+<details>
+  <summary>Xem 30 nguồn (theo lĩnh vực)</summary>
+  <ul>
+    <li><b>Kinh doanh/SME:</b>
+      <a href="https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/buc-tranh-phat-trien-doanh-nghiep-viet-nam-nam-2025/">NSO 2025</a> ·
+      <a href="https://vneconomy.vn/5-thang-2025-hon-111-6-nghin-doanh-nghiep-rut-lui-khoi-thi-truong-tuong-duong-so-doanh-nghiep-moi-va-tro-lai-hoat-dong.htm">VnEconomy</a> ·
+      <a href="https://fiingroup.vn/upload/docs/%5BEN%5D-FiinGroup-Vietnam-SME-Risk-Landscape.pdf">FiinGroup PDF</a> ·
+      <a href="https://bbw.vn/chi-9-3-sme-tai-viet-nam-tiep-can-duoc-tin-dung-ngan-hang-54254.html">bbw.vn</a> ·
+      <a href="https://cafef.vn/khoi-thong-diem-nghen-von-doanh-nghiep-sme-tim-giai-phap-cuu-minh-truoc-ap-luc-dong-tien-188260606123705141.chn">CafeF</a> ·
+      <a href="https://1thegioi.vn/rao-can-khien-doanh-nghiep-vua-va-nho-viet-nam-ngai-chuyen-doi-so-238077.html">1thegioi</a></li>
+    <li><b>Luật &amp; Thuế:</b>
+      <a href="https://www.vietnamplus.vn/bo-ap-dung-thue-khoan-ho-kinh-doanh-buoc-vao-cuoc-choi-moi-post1042297.vnp">VietnamPlus</a> ·
+      <a href="https://vnexpress.net/bo-thue-khoan-ho-kinh-doanh-tinh-thue-the-nao-tu-2026-4992081.html">VnExpress</a> ·
+      <a href="https://diendandoanhnghiep.vn/thay-doi-thue-khoan-ho-kinh-doanh-se-dong-gop-1-trong-muc-tieu-tang-truong-10-10165664.html">Diễn đàn DN</a> ·
+      <a href="https://tuoitre.vn/ho-kinh-doanh-chuyen-doi-so-bat-buoc-bo-thue-khoan-giup-lam-quen-may-tinh-tien-20250525091149628.htm">Tuổi Trẻ</a> ·
+      <a href="https://amis.misa.vn/en/accounting/">MISA AMIS</a> ·
+      <a href="https://www.openpr.com/news/4317288/vietnam-tax-management-software-market-outlook-trends">openPR</a></li>
+    <li><b>Y tế:</b>
+      <a href="https://www.baochinhphu.vn/lien-thong-so-suc-khoe-dien-tu-toi-tat-ca-co-so-kham-chua-benh-trong-nam-2025-102250720150929958.htm">Báo Chính phủ</a> ·
+      <a href="https://tuoitre.vn/cac-benh-vien-trung-uong-van-doi-mat-thach-thuc-qua-tai-2025091014295043.htm">Tuổi Trẻ (quá tải BV)</a> ·
+      <a href="https://vnexpress.net/nguoi-viet-bo-tien-tui-cho-y-te-cao-gap-doi-khuyen-cao-4258896.html">VnExpress (chi y tế)</a> ·
+      <a href="https://cafef.vn/viet-nam-giua-khoang-trong-bao-ve-258-ty-usd-khi-chi-phi-y-te-tang-nhanh-hon-thu-nhap-188251112164312673.chn">CafeF</a> ·
+      <a href="https://www.imarcgroup.com/vietnam-digital-health-market">IMARC</a></li>
+    <li><b>Giáo dục:</b>
+      <a href="https://www.gso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/09/chi-tieu-cho-giao-duc-dao-tao-cua-cac-ho-gia-dinh-o-viet-nam-nhung-nam-gan-day/">GSO</a> ·
+      <a href="https://vietnamnet.vn/muc-chi-tieu-cho-hoc-them-cao-ky-luc-du-so-hoc-sinh-giam-2381063.html">VietnamNet</a> ·
+      <a href="https://thanhnien.vn/cam-thu-tien-day-them-trong-truong-sao-phu-huynh-van-phai-chi-185260513224810144.htm">Thanh Niên</a> ·
+      <a href="https://vneconomy.vn/techconnect/viet-nam-nam-trong-top-10-thi-truong-edtech-the-gioi-top-3-thi-truong-dong-nam-a.htm">VnEconomy EdTech</a></li>
+    <li><b>Benchmark toàn cầu / AI:</b>
+      <a href="https://www.precedenceresearch.com/regtech-market">Precedence RegTech</a> ·
+      <a href="https://www.coherentmarketinsights.com/industry-reports/healthtech-market">Coherent HealthTech</a> ·
+      <a href="https://www.undp.org/vietnam/blog/ai-public-good-charting-path-inclusive-digital-future-viet-nam">UNDP Vietnam</a> ·
+      <a href="https://www.vietnam-briefing.com/news/vietnams-ai-law-regulatory-milestone-business-implications.html/">Vietnam Briefing</a> ·
+      <a href="https://www.cnbc.com/2026/03/25/legal-ai-startup-harvey-raises-200-million-at-11-billion-valuation.html">CNBC (Harvey AI)</a></li>
+  </ul>
+</details>
+
+<footer>
+  Báo cáo tạo bằng harness deep-research · 6 góc tìm kiếm → 30 nguồn → 122 claim → xác minh đối nghịch 3 phiếu → 22 claim xác nhận.<br>
+  Mọi số liệu đều có dẫn nguồn và năm · Cập nhật 2026-06-13 · Trọng tâm Việt Nam.
+</footer>
+
+</div>
+</body>
+</html>
